@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scenes/final_stage.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://c57a5m5kymckk" path="res://assets/ui/win.png" id="2_win"]
@@ -6,46 +6,15 @@
 [ext_resource type="Texture2D" uid="uid://df1cx54awci7i" path="res://assets/characters/main char png.png" id="4_chef"]
 [ext_resource type="Texture2D" uid="uid://dlnjvpup0ugv6" path="res://assets/ui/play again.png" id="5_play_again"]
 [ext_resource type="Texture2D" uid="uid://xjxurbhjbt47" path="res://assets/ui/lose.png" id="6_lose"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_normal"]
-bg_color = Color(1, 0.82, 0.3, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.66, 0.27, 0.06, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_hover"]
-bg_color = Color(1, 0.9, 0.45, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.66, 0.27, 0.06, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_pressed"]
-bg_color = Color(0.95, 0.7, 0.2, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.66, 0.27, 0.06, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
+[ext_resource type="Texture2D" uid="uid://bdyt364kc2rup" path="res://assets/ui/ui main menu.png" id="7_menu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_play_again"]
 atlas = ExtResource("5_play_again")
 region = Rect2(121, 216, 1456, 485)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_menu"]
+atlas = ExtResource("7_menu")
+region = Rect2(36, 51, 386, 149)
 
 [node name="FinalStage" type="Control"]
 layout_mode = 3
@@ -209,22 +178,19 @@ theme_override_constants/separation = 28
 [node name="PlayAgain" type="TextureButton" parent="Main/HBox/Content/Buttons"]
 custom_minimum_size = Vector2(420, 140)
 layout_mode = 2
-tooltip_text = "Main Lagi"
+mouse_default_cursor_shape = 2
 texture_normal = SubResource("AtlasTexture_play_again")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="MenuButton" type="Button" parent="Main/HBox/Content/Buttons"]
-custom_minimum_size = Vector2(220, 90)
+[node name="MenuButton" type="TextureButton" parent="Main/HBox/Content/Buttons"]
+custom_minimum_size = Vector2(300, 116)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.35, 0.12, 0.03, 1)
-theme_override_colors/font_outline_color = Color(1, 0.96, 0.82, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_menu_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_menu_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_pressed")
-text = "Menu"
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_menu")
+ignore_texture_size = true
+stretch_mode = 5
 
 [connection signal="pressed" from="Main/HBox/Content/Buttons/PlayAgain" to="." method="_on_play_again_pressed"]
 [connection signal="pressed" from="Main/HBox/Content/Buttons/MenuButton" to="." method="_on_menu_pressed"]
