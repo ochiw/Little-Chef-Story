@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" uid="uid://3vpo10flk7ay" path="res://scenes/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c2kgdacvx58ck" path="res://assets/arena/home page main menu fixxx.png" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://df1cx54awci7i" path="res://assets/characters/main char png.png" id="3_main_char"]
+[ext_resource type="Texture2D" uid="uid://d4gu7d1hw58fe" path="res://assets/ui/ui start png.png" id="4_start_button"]
+
+[node name="MainMenu" type="Control" unique_id=891329223]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -832.0
+offset_top = -459.0
+offset_right = 832.0
+offset_bottom = 459.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1078891948]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -11.5
+offset_right = 1668.0
+offset_bottom = 929.5
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MainChar" type="TextureRect" parent="." unique_id=1703765248]
+layout_mode = 0
+offset_left = -40.0
+offset_top = 244.0
+offset_right = 593.0
+offset_bottom = 926.0
+texture = ExtResource("3_main_char")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="StartButton" type="TextureButton" parent="." unique_id=1619846287]
+layout_mode = 0
+offset_left = 482.0
+offset_top = 593.0
+offset_right = 1148.0
+offset_bottom = 968.0
+texture_normal = ExtResource("4_start_button")
+ignore_texture_size = true
+stretch_mode = 4
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]

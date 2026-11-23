@@ -1,0 +1,230 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scenes/final_stage.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c57a5m5kymckk" path="res://assets/ui/win.png" id="2_win"]
+[ext_resource type="Texture2D" uid="uid://c2kgdacvx58ck" path="res://assets/arena/home page main menu fixxx.png" id="3_background"]
+[ext_resource type="Texture2D" uid="uid://df1cx54awci7i" path="res://assets/characters/main char png.png" id="4_chef"]
+[ext_resource type="Texture2D" uid="uid://dlnjvpup0ugv6" path="res://assets/ui/play again.png" id="5_play_again"]
+[ext_resource type="Texture2D" uid="uid://xjxurbhjbt47" path="res://assets/ui/lose.png" id="6_lose"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_normal"]
+bg_color = Color(1, 0.82, 0.3, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.66, 0.27, 0.06, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_hover"]
+bg_color = Color(1, 0.9, 0.45, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.66, 0.27, 0.06, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_pressed"]
+bg_color = Color(0.95, 0.7, 0.2, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.66, 0.27, 0.06, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_play_again"]
+atlas = ExtResource("5_play_again")
+region = Rect2(121, 216, 1456, 485)
+
+[node name="FinalStage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.12, 0.05, 0.02, 0.55)
+
+[node name="Chef" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -523.0
+offset_right = 457.0
+offset_bottom = 0.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_chef")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Main" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 48
+
+[node name="HBox" type="HBoxContainer" parent="Main"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Spacer" type="Control" parent="Main/HBox"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Main/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="CardArea" type="Control" parent="Main/HBox/Content"]
+custom_minimum_size = Vector2(700, 468)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="WinCard" type="TextureRect" parent="Main/HBox/Content/CardArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_win")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LoseCard" type="Control" parent="Main/HBox/Content/CardArea"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoseTexture" type="TextureRect" parent="Main/HBox/Content/CardArea/LoseCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_lose")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="Main/HBox/Content/CardArea/LoseCard"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 180.0
+offset_right = 620.0
+offset_bottom = 400.0
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Subtitle" type="Label" parent="Main/HBox/Content/CardArea/LoseCard/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.18, 0.06, 1)
+theme_override_font_sizes/font_size = 26
+text = "Waktu Habis!"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="Main/HBox/Content/CardArea/LoseCard/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.3, 0.18, 1)
+theme_override_colors/font_outline_color = Color(1, 0.95, 0.82, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 72
+text = "0 / 10"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Main/HBox/Content/CardArea/LoseCard/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.22, 0.1, 1)
+theme_override_font_sizes/font_size = 22
+text = "pelanggan terlayani"
+horizontal_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="Main/HBox/Content"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.972, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.06, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = "Semua 10 pelanggan terlayani!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Main/HBox/Content"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 28
+
+[node name="PlayAgain" type="TextureButton" parent="Main/HBox/Content/Buttons"]
+custom_minimum_size = Vector2(420, 140)
+layout_mode = 2
+tooltip_text = "Main Lagi"
+texture_normal = SubResource("AtlasTexture_play_again")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MenuButton" type="Button" parent="Main/HBox/Content/Buttons"]
+custom_minimum_size = Vector2(220, 90)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.12, 0.03, 1)
+theme_override_colors/font_outline_color = Color(1, 0.96, 0.82, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_pressed")
+text = "Menu"
+
+[connection signal="pressed" from="Main/HBox/Content/Buttons/PlayAgain" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="Main/HBox/Content/Buttons/MenuButton" to="." method="_on_menu_pressed"]

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "godot": {
+      "type": "local",
+      "command": [
+        "D:/godot/gen-ai-game-project-5224600020/open-godot-mcp-server-x86_64-pc-windows-msvc.exe"
+      ],
+      "enabled": true
+    }
+  }
+}

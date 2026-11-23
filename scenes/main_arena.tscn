@@ -1,0 +1,256 @@
+[gd_scene format=3 uid="uid://dw8o6sfwdqv8q"]
+
+[ext_resource type="Texture2D" uid="uid://sfgltaivijkk" path="res://assets/arena/main arena fixx.png" id="1_background_arena"]
+[ext_resource type="Texture2D" uid="uid://q2sn5naip5gv" path="res://assets/arena/table main arena.png" id="2_table"]
+[ext_resource type="Texture2D" uid="uid://dp0rcykl1lnp7" path="res://assets/characters/cewe pink.png" id="3_buyer_pink"]
+[ext_resource type="Texture2D" uid="uid://b4k5oph0nkugn" path="res://assets/characters/cowo biru.png" id="4_buyer_blue"]
+[ext_resource type="Script" uid="uid://dt5gjmiul75ff" path="res://scenes/main_arena.gd" id="5_arena_script"]
+[ext_resource type="Texture2D" uid="uid://cnauuutb7n22v" path="res://assets/makanan/piring.png" id="6_piring"]
+[ext_resource type="Texture2D" uid="uid://n25tlkjqkrsi" path="res://assets/makanan/burger.png" id="7_burger"]
+[ext_resource type="Texture2D" uid="uid://yhl6po2p8fcr" path="res://assets/makanan/kentang.png" id="8_kentang"]
+[ext_resource type="Texture2D" uid="uid://cr8hkdayn0itn" path="res://assets/makanan/spagethi.png" id="9_spagethi"]
+[ext_resource type="Texture2D" uid="uid://dw8wq1n4l4m2r" path="res://assets/makanan/nampan.png" id="10_nampan"]
+[ext_resource type="Texture2D" uid="uid://saa370vs6vw6" path="res://assets/ui/wireframe.png" id="11_order_bar"]
+[ext_resource type="Texture2D" uid="uid://c5omab3fy715t" path="res://assets/ui/timer.png" id="12_timer"]
+[ext_resource type="Texture2D" uid="uid://bwn4bi71unfmh" path="res://assets/ui/bintang.png" id="13_bintang"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_star_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_star_fill"]
+bg_color = Color(1, 0.72, 0.2, 1)
+corner_radius_top_left = 29
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 29
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star1"]
+atlas = ExtResource("13_bintang")
+region = Rect2(98, 53, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star2"]
+atlas = ExtResource("13_bintang")
+region = Rect2(351, 53, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star3"]
+atlas = ExtResource("13_bintang")
+region = Rect2(607, 53, 160, 160)
+
+[node name="MainArena" type="Node2D" unique_id=1844012400]
+script = ExtResource("5_arena_script")
+
+[node name="BackgroundArena" type="Sprite2D" parent="." unique_id=204691846]
+position = Vector2(838, 465)
+texture = ExtResource("1_background_arena")
+
+[node name="BuyerPink" type="Sprite2D" parent="." unique_id=1522675749]
+position = Vector2(-24.25, 44.75)
+scale = Vector2(0.8983229, 0.8288719)
+texture = ExtResource("3_buyer_pink")
+
+[node name="OrderBar" type="Sprite2D" parent="BuyerPink" unique_id=781515504]
+z_index = 100
+position = Vector2(367.3, -60.3)
+scale = Vector2(0.66787, 0.72388)
+texture = ExtResource("11_order_bar")
+
+[node name="BuyerBlue" type="Sprite2D" parent="." unique_id=1873045158]
+position = Vector2(-28.25, 48.75)
+scale = Vector2(0.8815514, 0.8135755)
+texture = ExtResource("4_buyer_blue")
+
+[node name="OrderBar" type="Sprite2D" parent="BuyerBlue" unique_id=6745634]
+z_index = 100
+position = Vector2(374.34, -61.46)
+scale = Vector2(0.68062, 0.73748)
+texture = ExtResource("11_order_bar")
+
+[node name="Table" type="Sprite2D" parent="." unique_id=1197754612]
+position = Vector2(835.9999, 734)
+scale = Vector2(1.001196, 0.9987654)
+texture = ExtResource("2_table")
+
+[node name="Nampan" type="Sprite2D" parent="." unique_id=1633573581]
+z_index = 200
+position = Vector2(799, 825)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("10_nampan")
+
+[node name="Piring" type="Sprite2D" parent="." unique_id=716044895]
+position = Vector2(290.45, 526.55005)
+scale = Vector2(0.426, 0.46999997)
+texture = ExtResource("6_piring")
+
+[node name="Piring2" type="Sprite2D" parent="." unique_id=1333654123]
+position = Vector2(476.45, 532.55005)
+scale = Vector2(0.426, 0.46999997)
+texture = ExtResource("6_piring")
+
+[node name="Piring3" type="Sprite2D" parent="." unique_id=1217686010]
+position = Vector2(272.45, 645.55005)
+scale = Vector2(0.426, 0.46999997)
+texture = ExtResource("6_piring")
+
+[node name="Piring4" type="Sprite2D" parent="." unique_id=695762575]
+position = Vector2(467.44998, 645.55005)
+scale = Vector2(0.426, 0.46999997)
+texture = ExtResource("6_piring")
+
+[node name="Burger" type="Sprite2D" parent="." unique_id=68952301]
+position = Vector2(292.45, 497.55002)
+scale = Vector2(0.41089872, 0.4090148)
+texture = ExtResource("7_burger")
+
+[node name="Burger3" type="Sprite2D" parent="." unique_id=1333568428]
+position = Vector2(271.45, 616.55005)
+scale = Vector2(0.41089872, 0.4090148)
+texture = ExtResource("7_burger")
+
+[node name="Burger2" type="Sprite2D" parent="." unique_id=887049633]
+position = Vector2(474.45, 501.55002)
+scale = Vector2(0.41089872, 0.4090148)
+texture = ExtResource("7_burger")
+
+[node name="Burger4" type="Sprite2D" parent="." unique_id=2006949415]
+position = Vector2(467.45, 616.55005)
+scale = Vector2(0.41089872, 0.4090148)
+texture = ExtResource("7_burger")
+
+[node name="Kentang" type="Sprite2D" parent="." unique_id=405078750]
+position = Vector2(709, 491)
+scale = Vector2(0.40062895, 0.42619506)
+texture = ExtResource("8_kentang")
+
+[node name="Kentang2" type="Sprite2D" parent="." unique_id=1273234087]
+position = Vector2(886.99994, 484)
+scale = Vector2(0.40062895, 0.42619506)
+texture = ExtResource("8_kentang")
+
+[node name="Kentang3" type="Sprite2D" parent="." unique_id=1806382436]
+position = Vector2(886.99994, 607)
+scale = Vector2(0.40062895, 0.42619506)
+texture = ExtResource("8_kentang")
+
+[node name="Kentang4" type="Sprite2D" parent="." unique_id=98189196]
+position = Vector2(706.99994, 606)
+scale = Vector2(0.40062895, 0.42619506)
+texture = ExtResource("8_kentang")
+
+[node name="Spagethi" type="Sprite2D" parent="." unique_id=851317495]
+position = Vector2(1150, 547.00006)
+scale = Vector2(0.46993458, 0.5058824)
+texture = ExtResource("9_spagethi")
+
+[node name="Spagethi2" type="Sprite2D" parent="." unique_id=1844317387]
+position = Vector2(1393, 547.00006)
+scale = Vector2(0.46993458, 0.5058824)
+texture = ExtResource("9_spagethi")
+
+[node name="Spagethi3" type="Sprite2D" parent="." unique_id=946748881]
+position = Vector2(1421.9999, 645.00006)
+scale = Vector2(0.46993458, 0.5058824)
+texture = ExtResource("9_spagethi")
+
+[node name="Spagethi4" type="Sprite2D" parent="." unique_id=1600887006]
+position = Vector2(1158, 645)
+scale = Vector2(0.46993458, 0.5058824)
+texture = ExtResource("9_spagethi")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=941147566]
+layer = 10
+
+[node name="TimerUI" type="Control" parent="HUD" unique_id=958903201]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -433.0
+offset_top = 12.0
+offset_right = 433.0
+offset_bottom = 300.0
+grow_horizontal = 2
+scale = Vector2(0.4, 0.4)
+pivot_offset = Vector2(433, 0)
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="HUD/TimerUI" unique_id=1830671091]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_timer")
+
+[node name="Countdown" type="Label" parent="HUD/TimerUI" unique_id=636166689]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2898
+anchor_top = 0.309
+anchor_right = 0.903
+anchor_bottom = 0.698
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.4, 0.18, 0.08, 1)
+theme_override_font_sizes/font_size = 88
+text = "40"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StarUI" type="Control" parent="HUD" unique_id=1933597173]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 18.0
+offset_top = 12.0
+offset_right = 884.0
+offset_bottom = 300.0
+scale = Vector2(0.4, 0.4)
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="HUD/StarUI" unique_id=155915781]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_bintang")
+
+[node name="Fill" type="ProgressBar" parent="HUD/StarUI" unique_id=1176546669]
+layout_mode = 1
+offset_left = 67.0
+offset_top = 112.0
+offset_right = 799.0
+offset_bottom = 169.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_star_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_star_fill")
+show_percentage = false
+
+[node name="Star1" type="TextureRect" parent="HUD/StarUI" unique_id=305390491]
+layout_mode = 1
+offset_left = 98.0
+offset_top = 53.0
+offset_right = 258.0
+offset_bottom = 213.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_star1")
+
+[node name="Star2" type="TextureRect" parent="HUD/StarUI" unique_id=1810803911]
+layout_mode = 1
+offset_left = 351.0
+offset_top = 53.0
+offset_right = 511.0
+offset_bottom = 213.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_star2")
+
+[node name="Star3" type="TextureRect" parent="HUD/StarUI" unique_id=565958379]
+layout_mode = 1
+offset_left = 607.0
+offset_top = 53.0
+offset_right = 767.0
+offset_bottom = 213.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_star3")
